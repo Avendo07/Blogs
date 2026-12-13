@@ -3,8 +3,7 @@
   "env": {},
   "shell": {
     "init_hook": [
-      "git config user.name \"Avendo07\"",
-      "git config user.email \"namankaushikplt@gmail.com\""
+      "git config user.name \"Avendo07\""
     ],
     "scripts": {}
   },

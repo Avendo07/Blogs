@@ -1,0 +1,25 @@
+{{ if .Site.Params.projects.enable }}
+{{ $career := partialCached "career-data.html" . }}
+<section id="projects" class="py-5">
+  <div class="container">
+    <h3 class="text-center">{{ .Site.Params.projects.title | default "Projects" }}</h3>
+    <div class="col-lg-9 mx-auto">
+      {{ range $career.profile.projects }}
+        <article class="py-3">
+          <h4>{{ if .website.url }}<a href="{{ .website.url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h4>
+          {{ partial "career-achievements.html" (index $career.achievements .website.achievement_prefix) }}
+        </article>
+      {{ end }}
+      {{ range .Site.Params.projects.items }}
+        <article class="py-3">
+          <h4>{{ .title }}</h4>
+          <p>{{ .content }}</p>
+          {{ with .badges }}<p>{{ delimit . ", " }}</p>{{ end }}
+          {{ range .links }}<a href="{{ .url }}">Source code</a> {{ end }}
+          {{ with .featured }}<a href="{{ .link }}">{{ .name }}</a>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

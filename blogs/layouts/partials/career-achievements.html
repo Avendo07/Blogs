@@ -1,0 +1,7 @@
+{{ with . }}
+<ul>
+  {{ range . }}
+  <li id="{{ .id }}">{{ .body | markdownify }}</li>
+  {{ end }}
+</ul>
+{{ end }}

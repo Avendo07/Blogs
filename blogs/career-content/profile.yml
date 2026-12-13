@@ -1,0 +1,97 @@
+
+employment:
+  helmerich-payne:
+    name: Helmerich & Payne Inc.
+    title: Platform Engineer
+    dates: Mar 2025 – Present
+    website:
+      order: 1
+      achievement_prefix: hp
+  thoughtworks:
+    name: Thoughtworks
+    title: Infrastructure Consultant
+    dates: Mar 2022 – Feb 2025
+    website:
+      order: 2
+      achievement_prefix: tw
+      url: https://www.thoughtworks.com/
+    engagements:
+      cloud:
+        title: Cloud Engineer
+        intro: Worked with a commercial bank from UAE and helped
+        stack: Azure Services, Terraform, Github Actions, Helm
+      devops:
+        title: Devops Engineer
+        intro: Worked with one of the world’s leading automotive brands from Germany to
+        stack: Github Actions, Helm, Kubernetes, Docker
+      platform:
+        title: Platform Engineer
+        stack: AWS Services, Github Actions, Helm, ArgoCD, Terragrunt
+      mlops:
+        title: MLOps Engineer
+        stack: Jenkins, Github, MLFlow, FeatureForm, SageMaker
+
+# Reproduce the date displayed in the archived PDF without changing the current history.
+snapshots:
+  march-2025:
+    employment_dates:
+      thoughtworks: Mar 2022–Present
+
+projects:
+  homelab:
+    name: Kubernetes Homelab
+    website:
+      achievement_prefix: homelab
+  azure-finance:
+    name: Personal Finance App on Azure
+    website:
+      achievement_prefix: finance-azure
+      url: https://github.com/Avendo07/firefly-tf-azure
+    links:
+      - label: Repository Link
+        url: ${RESUME_AZURE_FINANCE_URL}
+
+skills:
+  march-technical:
+    label: Technical Skills
+    items: [Docker, Kubernetes, Helm, Terraform, Azure, AWS, ArgoCD, Prometheus, Grafana, Git, Version Control (GitHub), GitHub Actions, Jenkins, GoCD, CircleCI, Traefik, HashiCorp Vault]
+  march-languages:
+    label: Languages/Frameworks
+    items: [Bash Scripting, Golang, Java, TypeScript, Python, YAML, HCL]
+  developer-platform:
+    label: Developer Platforms
+    items: [Go, React, Temporal, Internal Developer Portals, GitOps, ArgoCD, Helm]
+  infrastructure:
+    label: Infrastructure & Cloud
+    items: [Kubernetes, Docker, Terraform, Terraform Cloud, Terragrunt, Azure, AWS, GCP, EKS, AKS, Traefik]
+  secure-delivery:
+    label: CI/CD & Security
+    items: [GitHub Actions, Azure DevOps, Checkov, Trivy, SonarQube, Gitleaks, HashiCorp Vault, Workload Identity Federation]
+  devops-delivery:
+    label: CI/CD & Security
+    items: [GitHub Actions, Azure DevOps, Argo CD, Helm, Jenkins, HashiCorp Vault, Checkov, Trivy]
+  ml-delivery:
+    label: ML Delivery
+    items: [MLflow, FeatureForm, SageMaker, FastAPI, Jenkins, Python]
+  automation-ml:
+    label: Programming & MLOps
+    items: [Go, Python, Temporal, FastAPI, MLflow, FeatureForm]
+  observability:
+    label: Observability
+    items: [Prometheus, Grafana]
+
+education:
+  - degree: Bachelors in Technology (B.Tech), Computer Science
+    school: GGSIPU, Delhi
+    dates: August 2018 – June 2022
+    detail: 8.9 CGPA
+    website:
+      school: BVCOE, GGSIPU, Delhi
+      url: https://bvcoend.ac.in/
+      content: |
+        I worked on a Flutter application in college that was deployed on Google Play at a startup.
+
+        I published two papers on machine learning in 2022:
+
+        - [Mortality prediction of COVID-19 patients using soft voting classifier](https://www.sciencedirect.com/science/article/pii/S2666307422000183?via%3Dihub)
+        - [Fake News Classification using transformer based enhanced LSTM and BERT](https://www.sciencedirect.com/science/article/pii/S2666307422000092?via%3Dihub)

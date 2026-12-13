@@ -1,0 +1,31 @@
+{{ if .Site.Params.experience.enable }}
+{{ $career := partialCached "career-data.html" . }}
+<section id="experience" class="py-5">
+  <div class="container">
+    <h3 class="text-center">{{ .Site.Params.experience.title | default "Experience" }}</h3>
+    <div class="col-lg-9 mx-auto">
+      {{ range sort $career.profile.employment "website.order" }}
+        <article class="py-3">
+          <h4>{{ if .website.url }}<a href="{{ .website.url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h4>
+          <p>{{ .title }} · {{ .dates }}</p>
+          {{ with .engagements }}
+            <h5>Engagements</h5>
+            <ul>
+            {{ range . }}
+              <li>{{ .title }}{{ with .stack }} — {{ . }}{{ end }}</li>
+            {{ end }}
+            </ul>
+          {{ end }}
+          {{ partial "career-achievements.html" (index $career.achievements .website.achievement_prefix) }}
+        </article>
+      {{ end }}
+      <h4>Skills</h4>
+      <ul>
+      {{ range $career.profile.skills }}
+        <li><strong>{{ .label }}:</strong> {{ delimit .items ", " }}</li>
+      {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -2,6 +2,11 @@
 /blogs/public/
 /blogs/resources/
 
+# Local contact settings
+.env
+.env.*
+!.env.example
+
 #Devbox
 .devbox
 

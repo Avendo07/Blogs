@@ -1,0 +1,39 @@
+{{- $profile := readFile "career-content/profile.yml" | transform.Unmarshal -}}
+{{- $groups := newScratch -}}
+{{- $groups.Set "items" dict -}}
+{{- range slice $profile.employment $profile.projects -}}
+  {{- range $key, $item := . -}}
+    {{- with $item.website.achievement_prefix -}}
+      {{- if isset ($groups.Get "items") . -}}{{- errorf "Duplicate website achievement prefix %q" . -}}{{- end -}}
+      {{- $groups.SetInMap "items" . slice -}}
+    {{- else -}}
+      {{- errorf "Missing website achievement prefix for %q in career-content/profile.yml" $key -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $seen := slice -}}
+{{- range after 1 (split (readFile "career-content/achievements.md") "\n## ") -}}
+  {{- $heading := index (split . "\n") 0 -}}
+  {{- $id := trim $heading "\r " -}}
+  {{- $body := trim (strings.TrimPrefix $heading .) " \r\n\t" -}}
+  {{- if or (not (findRE `^[a-z0-9]+(-[a-z0-9]+)*$` $id)) (in $seen $id) (not $body) -}}
+    {{- errorf "Invalid, duplicate, or empty career achievement %q" $id -}}
+  {{- end -}}
+  {{- $seen = $seen | append $id -}}
+  {{- $matches := slice -}}
+  {{- range $prefix, $_ := $groups.Get "items" -}}
+    {{- if strings.HasPrefix $id (printf "%s-" $prefix) -}}
+      {{- $matches = $matches | append $prefix -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne (len $matches) 1 -}}
+    {{- errorf "Career achievement %q must match exactly one website achievement prefix" $id -}}
+  {{- else -}}
+    {{- $prefix := index $matches 0 -}}
+    {{- $body = replaceRE `\[([^\]]+)\]\(\$\{RESUME_[A-Z_]+\}\)` "$1" $body -}}
+    {{- $items := index ($groups.Get "items") $prefix -}}
+    {{- $groups.SetInMap "items" $prefix ($items | append (dict "id" $id "body" $body)) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $seen -}}{{- errorf "No achievements found in career-content/achievements.md" -}}{{- end -}}
+{{- return (dict "profile" $profile "achievements" ($groups.Get "items")) -}}
